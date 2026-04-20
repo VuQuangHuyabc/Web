@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Loveful Craft Studio LLC</title>
+    <meta name="description" content="Contact Loveful Craft Studio LLC for custom engraved keychains and personalized gifts.">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="bg-white shadow-sm sticky-top">
+        <nav class="navbar navbar-expand-lg navbar-light">
+            <div class="container">
+                <a class="navbar-brand fw-bold text-primary" href="index.html">
+                    <i class="bi bi-heart-fill text-danger"></i> Loveful Craft Studio LLC
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav mx-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="products.html">Products</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="about.html">About Us</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="contact.html">Contact Us</a>
+                        </li>
+                    </ul>
+                    <div class="d-flex align-items-center">
+                        <button class="btn btn-outline-primary position-relative" onclick="window.location.href='cart.html'">
+                            <i class="bi bi-cart3"></i> Cart
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="cart-count">0</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section bg-gradient text-white py-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <h1 class="display-4 fw-bold mb-4">Get in Touch</h1>
+                    <p class="lead mb-4">We'd love to hear from you! Whether you have questions about our products, need help with an order, or want to discuss custom designs, we're here to help.</p>
+                    <div class="d-flex gap-3">
+                        <a href="#contact-form" class="btn btn-light btn-lg">Send Message</a>
+                        <a href="#contact-info" class="btn btn-outline-light btn-lg">Contact Info</a>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="bg-white bg-opacity-10 rounded p-4">
+                        <h5 class="mb-3">Quick Contact</h5>
+                        <p class="mb-2"><i class="bi bi-envelope me-2"></i> contact@lovefulcraftstudio.store</p>
+                        <p class="mb-2"><i class="bi bi-telephone me-2"></i> +15055325879</p>
+                        <p class="mb-0"><i class="bi bi-clock me-2"></i> Mon-Fri: 9 AM - 5 PM</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Information -->
+    <section id="contact-info" class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold">Contact Information</h2>
+                <p class="lead text-muted">Multiple ways to reach us</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="text-center">
+                        <div class="bg-primary bg-opacity-10 rounded-circle p-4 d-inline-block mb-3">
+                            <i class="bi bi-geo-alt text-primary fs-2"></i>
+                        </div>
+                        <h4 class="mb-3">Visit Our Store</h4>
+                        <p class="text-muted">1209 Mountain Road Pl NeSte N<br>Albuquerque, NM 87110<br>United States</p>
+                        <button class="btn btn-outline-primary btn-sm" onclick="openMaps()">Get Directions</button>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="text-center">
+                        <div class="bg-primary bg-opacity-10 rounded-circle p-4 d-inline-block mb-3">
+                            <i class="bi bi-telephone text-primary fs-2"></i>
+                        </div>
+                        <h4 class="mb-3">Call Us</h4>
+                        <p class="text-muted">+15055325879<br>Monday - Friday: 9 AM - 5 PM<br>Saturday: 10 AM - 2 PM<br>Sunday: Closed</p>
+                        <button class="btn btn-outline-primary btn-sm" onclick="makeCall()">Call Now</button>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="text-center">
+                        <div class="bg-primary bg-opacity-10 rounded-circle p-4 d-inline-block mb-3">
+                            <i class="bi bi-envelope text-primary fs-2"></i>
+                        </div>
+                        <h4 class="mb-3">Email Us</h4>
+                        <p class="text-muted">contact@lovefulcraftstudio.store<br>We respond within 24 hours<br>For urgent matters, please call</p>
+                        <button class="btn btn-outline-primary btn-sm" onclick="openEmail()">Send Email</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form & Map -->
+    <section id="contact-form" class="py-5 bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="contact-form bg-white p-4 rounded shadow-sm">
+                        <h3 class="mb-4">Send us a Message</h3>
+                        <form onsubmit="submitContactForm(event)">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="firstName" class="form-label">First Name *</label>
+                                    <input type="text" class="form-control" id="firstName" name="firstName" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="lastName" class="form-label">Last Name *</label>
+                                    <input type="text" class="form-control" id="lastName" name="lastName" required>
+                                </div>
+                                <div class="col-12">
+                                    <label for="email" class="form-label">Email Address *</label>
+                                    <input type="email" class="form-control" id="email" name="email" required>
+                                </div>
+                                <div class="col-12">
+                                    <label for="phone" class="form-label">Phone Number</label>
+                                    <input type="tel" class="form-control" id="phone" name="phone" placeholder="(555) 123-4567">
+                                </div>
+                                <div class="col-12">
+                                    <label for="subject" class="form-label">Subject *</label>
+                                    <select class="form-select" id="subject" name="subject" required>
+                                        <option value="">Select a subject</option>
+                                        <option value="general">General Inquiry</option>
+                                        <option value="product">Product Question</option>
+                                        <option value="order">Order Status</option>
+                                        <option value="custom">Custom Design</option>
+                                        <option value="support">Customer Support</option>
+                                        <option value="partnership">Partnership Opportunity</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label for="message" class="form-label">Message *</label>
+                                    <textarea class="form-control" id="message" name="message" rows="5" required placeholder="Tell us how we can help you..."></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="newsletter" name="newsletter">
+                                        <label class="form-check-label" for="newsletter">
+                                            I'd like to receive updates and special offers via email
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary btn-lg w-100">Send Message</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="bg-white p-4 rounded shadow-sm h-100">
+                        <h3 class="mb-4">Business Hours</h3>
+                        <div class="business-hours mb-4">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Monday - Friday</span>
+                                <strong>9:00 AM - 5:00 PM</strong>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Saturday</span>
+                                <strong>10:00 AM - 2:00 PM</strong>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Sunday</span>
+                                <strong>Closed</strong>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Holidays</span>
+                                <strong>Closed</strong>
+                            </div>
+                        </div>
+
+                        <h4 class="mb-3">Frequently Asked Questions</h4>
+                        <div class="accordion" id="faqAccordion">
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                        How long does shipping take?
+                                    </button>
+                                </h2>
+                                <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        Standard shipping takes 5-7 business days. Expedited options are available at checkout.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                        Do you offer custom designs?
+                                    </button>
+                                </h2>
+                                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        Yes! We specialize in custom engraving. Contact us with your design ideas and we'll help bring them to life.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="accordion-item">
+                                <h2 class="accordion-header">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                        What's your return policy?
+                                    </button>
+                                </h2>
+                                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                    <div class="accordion-body">
+                                        We offer a 30-day return policy for unused items in original packaging. See our Returns page for details.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-4">
+                            <h4 class="mb-3">Follow Us</h4>
+                            <div class="d-flex gap-3">
+                                <a href="#" class="btn btn-outline-primary btn-sm">
+                                    <i class="bi bi-facebook me-2"></i>Facebook
+                                </a>
+                                <a href="#" class="btn btn-outline-primary btn-sm">
+                                    <i class="bi bi-instagram me-2"></i>Instagram
+                                </a>
+                                <a href="#" class="btn btn-outline-primary btn-sm">
+                                    <i class="bi bi-twitter me-2"></i>Twitter
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold">Find Us</h2>
+                <p class="lead text-muted">Visit our workshop in Albuquerque, New Mexico</p>
+            </div>
+            <div class="bg-light rounded p-4">
+                <div class="ratio ratio-16x9">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3264.8479428206!2d-106.5908!3d35.0844!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzXCsDA1JzAyLjAiTiAxMDbCsDM1JzI0LjgiRQ!5e0!3m2!1sen!2sus!4v1234567890" 
+                            style="border: 0;" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Additional Information -->
+    <section class="bg-light py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="bg-white p-4 rounded shadow-sm h-100">
+                        <h4 class="mb-3">Why Choose Loveful Craft Studio?</h4>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Premium quality materials</li>
+                            <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Expert craftsmanship</li>
+                            <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Fast and reliable shipping</li>
+                            <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>Excellent customer service</li>
+                            <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>30-day satisfaction guarantee</li>
+                            <li class="mb-0"><i class="bi bi-check-circle text-success me-2"></i>Custom design services</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="bg-white p-4 rounded shadow-sm h-100">
+                        <h4 class="mb-3">Quick Links</h4>
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <a href="products.html" class="d-block text-decoration-none text-primary mb-2">
+                                    <i class="bi bi-box me-2"></i>Browse Products
+                                </a>
+                                <a href="about.html" class="d-block text-decoration-none text-primary mb-2">
+                                    <i class="bi bi-info-circle me-2"></i>About Us
+                                </a>
+                                <a href="shipping.html" class="d-block text-decoration-none text-primary mb-2">
+                                    <i class="bi bi-truck me-2"></i>Shipping Info
+                                </a>
+                            </div>
+                            <div class="col-6">
+                                <a href="returns.html" class="d-block text-decoration-none text-primary mb-2">
+                                    <i class="bi bi-arrow-return-left me-2"></i>Returns
+                                </a>
+                                <a href="privacy.html" class="d-block text-decoration-none text-primary mb-2">
+                                    <i class="bi bi-shield me-2"></i>Privacy Policy
+                                </a>
+                                <a href="terms.html" class="d-block text-decoration-none text-primary mb-2">
+                                    <i class="bi bi-file-text me-2"></i>Terms & Conditions
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-3">Loveful Craft Studio LLC</h5>
+                    <p class="mb-3">Your trusted source for custom engraved keychains and personalized gifts.</p>
+                    <div class="contact-info">
+                        <p class="mb-2"><i class="bi bi-envelope me-2"></i> contact@lovefulcraftstudio.store</p>
+                        <p class="mb-2"><i class="bi bi-telephone me-2"></i> +15055325879</p>
+                        <p class="mb-2"><i class="bi bi-geo-alt me-2"></i> 1209 Mountain Road Pl NeSte N, Albuquerque, NM 87110</p>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-3">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="about.html" class="text-white text-decoration-none">About Us</a></li>
+                        <li class="mb-2"><a href="contact.html" class="text-white text-decoration-none">Contact Us</a></li>
+                        <li class="mb-2"><a href="privacy.html" class="text-white text-decoration-none">Privacy Policy</a></li>
+                        <li class="mb-2"><a href="shipping.html" class="text-white text-decoration-none">Shipping Policy</a></li>
+                        <li class="mb-2"><a href="terms.html" class="text-white text-decoration-none">Terms and Conditions</a></li>
+                        <li class="mb-2"><a href="returns.html" class="text-white text-decoration-none">Returns and Refunds</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h5 class="fw-bold mb-3">Newsletter</h5>
+                    <p class="mb-3">Subscribe to get special offers and updates</p>
+                    <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+                        <div class="input-group mb-3">
+                            <input type="email" class="form-control" placeholder="Enter your email" required>
+                            <button class="btn btn-primary" type="submit">Subscribe</button>
+                        </div>
+                    </form>
+                    <div class="social-links mt-3">
+                        <a href="#" class="text-white me-3"><i class="bi bi-facebook fs-5"></i></a>
+                        <a href="#" class="text-white me-3"><i class="bi bi-instagram fs-5"></i></a>
+                        <a href="#" class="text-white me-3"><i class="bi bi-twitter fs-5"></i></a>
+                        <a href="#" class="text-white"><i class="bi bi-linkedin fs-5"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4 border-secondary">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2024 Loveful Craft Studio LLC. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+    
+    <script>
+        // Contact page specific functions
+        function openMaps() {
+            const address = "1209 Mountain Road Pl NeSte N, Albuquerque, NM 87110";
+            const encodedAddress = encodeURIComponent(address);
+            window.open(`https://www.google.com/maps/search/?api=1&query=${encodedAddress}`, '_blank');
+        }
+
+        function makeCall() {
+            window.location.href = "tel:+15055325879";
+        }
+
+        function openEmail() {
+            window.location.href = "mailto:contact@lovefulcraftstudio.store?subject=Inquiry from Website";
+        }
+
+        // Enhanced contact form submission
+        function submitContactForm(event) {
+            event.preventDefault();
+            
+            const form = event.target;
+            const formData = new FormData(form);
+            
+            // Validate form
+            if (!validateForm(form)) {
+                cartManager.showNotification('Please fill in all required fields', 'warning');
+                return;
+            }
+
+            // Simulate form submission
+            cartManager.showNotification('Thank you for your message! We will get back to you within 24 hours.', 'success');
+            
+            // Log form data (in a real app, this would be sent to a server)
+            console.log('Contact form submitted:', Object.fromEntries(formData));
+            
+            // Reset form
+            form.reset();
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Form validation enhancement
+        function validateForm(form) {
+            let isValid = true;
+            const requiredFields = form.querySelectorAll('[required]');
+            
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    field.classList.add('is-invalid');
+                    isValid = false;
+                } else {
+                    field.classList.remove('is-invalid');
+                    
+                    // Additional validation for specific field types
+                    if (field.type === 'email') {
+                        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                        if (!emailRegex.test(field.value)) {
+                            field.classList.add('is-invalid');
+                            isValid = false;
+                        }
+                    }
+                    
+                    if (field.type === 'tel' && field.value) {
+                        const phoneRegex = /^[\d\s\-\(\)]+$/;
+                        if (!phoneRegex.test(field.value)) {
+                            field.classList.add('is-invalid');
+                            isValid = false;
+                        }
+                    }
+                }
+            });
+            
+            return isValid;
+        }
+
+        // Phone number formatting
+        document.getElementById('phone')?.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 6) {
+                value = value.slice(0, 3) + '-' + value.slice(3, 6) + '-' + value.slice(6, 10);
+            } else if (value.length >= 3) {
+                value = value.slice(0, 3) + '-' + value.slice(3);
+            }
+            e.target.value = value;
+        });
+
+        // Auto-remove validation styling on input
+        document.querySelectorAll('.form-control, .form-select').forEach(field => {
+            field.addEventListener('input', function() {
+                this.classList.remove('is-invalid');
+            });
+        });
+    </script>
+</body>
+</html>
